@@ -1,6 +1,11 @@
 # Tanglish Chat
 
+<p align="center">
+  <img src="assets/banner.png" alt="Tanglish Chat — AI agent skill for natural Tamil + English replies" width="100%">
+</p>
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Live demo](https://img.shields.io/badge/Live%20demo-Open-2dd4bf)](https://shahidiamshahid94.github.io/tanglish-chat/)
 [![GitHub stars](https://img.shields.io/github/stars/shahidiamshahid94/tanglish-chat?style=social)](https://github.com/shahidiamshahid94/tanglish-chat/stargazers)
 
 An AI agent skill that makes assistants understand and reply in **Tanglish** — Tamil written in English letters, mixed with English words.
@@ -8,6 +13,8 @@ An AI agent skill that makes assistants understand and reply in **Tanglish** —
 > **User:** `bro enaku oru idea venum, simple ah irukanum`
 >
 > **Agent:** `Seri bro. Simple idea: bill reminder app. Bills due date varumbodhu notification anupum.`
+
+**Live demo:** https://shahidiamshahid94.github.io/tanglish-chat/
 
 ## Why this skill
 
@@ -73,10 +80,13 @@ Then reference `SKILL.md` whenever the user writes in Tanglish.
 
 ```
 tanglish-chat/
-├── SKILL.md        # The skill instructions agents load
-├── examples.md     # Sample conversations
-├── LICENSE         # MIT
-└── README.md       # This file
+├── SKILL.md              # The skill instructions agents load
+├── examples.md           # Sample conversations
+├── docs/index.html       # Live demo page (GitHub Pages)
+├── assets/               # Banner and social preview images
+├── tools/make-assets.ps1 # Regenerates the images
+├── LICENSE               # MIT
+└── README.md             # This file
 ```
 
 ## Contributing

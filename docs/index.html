@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanglish Chat — AI agent skill for Tamil + English replies</title>
+<meta name="description" content="An open-source AI agent skill that understands Tanglish (Tamil written in English letters) and replies naturally.">
+<meta property="og:title" content="Tanglish Chat — AI agent skill">
+<meta property="og:description" content="Understands Tanglish and replies naturally. Tamil + English, open source, MIT.">
+<meta property="og:image" content="https://raw.githubusercontent.com/shahidiamshahid94/tanglish-chat/main/assets/social-preview.png">
+<meta property="og:url" content="https://shahidiamshahid94.github.io/tanglish-chat/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
+<style>
+  :root {
+    --bg: #090d1a;
+    --bg-2: #12102b;
+    --card: #141a2e;
+    --card-2: #1b2138;
+    --line: #263049;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --teal: #2dd4bf;
+    --violet: #a78bfa;
+    --amber: #fbbf24;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: radial-gradient(1200px 600px at 85% -10%, #2a1f6b55, transparent 60%),
+                radial-gradient(900px 500px at -10% 110%, #0f766e33, transparent 60%),
+                var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  a { color: var(--teal); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { width: min(1080px, 92%); margin: 0 auto; }
+
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 0; gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+  .logo {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--teal), var(--violet));
+    display: grid; place-items: center; color: #06121a; font-size: 16px; font-weight: 800;
+  }
+  nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  nav a { color: var(--muted); font-size: 15px; }
+  nav a:hover { color: var(--text); text-decoration: none; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 15px;
+    border: 1px solid var(--line); color: var(--text); background: #ffffff0d;
+    cursor: pointer; transition: transform .15s ease, background .15s ease;
+  }
+  .btn:hover { background: #ffffff17; transform: translateY(-1px); text-decoration: none; }
+  .btn-primary { background: linear-gradient(135deg, var(--teal), #38bdf8); color: #04211f; border: none; }
+
+  .hero { padding: 70px 0 40px; max-width: 760px; }
+  .pill {
+    display: inline-flex; gap: 8px; align-items: center;
+    font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--teal); border: 1px solid #2dd4bf33; background: #2dd4bf12;
+    padding: 6px 14px; border-radius: 999px; font-weight: 600;
+  }
+  h1 { font-size: clamp(40px, 7vw, 68px); line-height: 1.08; letter-spacing: -0.02em; margin: 22px 0 16px; }
+  h1 .grad { background: linear-gradient(115deg, var(--teal), var(--violet) 60%, #f0abfc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: clamp(17px, 2.2vw, 21px); color: #cbd5e1; max-width: 620px; }
+  .hero-actions { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
+
+  section { padding: 64px 0; }
+  .eyebrow { color: var(--teal); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+  h2 { font-size: clamp(28px, 4vw, 38px); margin: 10px 0 8px; letter-spacing: -0.01em; }
+  .section-lead { color: var(--muted); max-width: 640px; margin-bottom: 30px; }
+
+  /* demo */
+  .demo { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 26px; }
+  .demo-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
+  .prompt {
+    background: #0b1020; border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px 18px; color: #e2e8f0; font-size: 16px; flex: 1; min-width: 260px;
+  }
+  .prompt span { color: var(--muted); font-size: 13px; display: block; margin-bottom: 2px; }
+  .switch { display: inline-flex; background: #0b1020; border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
+  .switch button {
+    border: 0; background: transparent; color: var(--muted); font-weight: 600; font-size: 14px;
+    padding: 8px 16px; border-radius: 999px; cursor: pointer;
+  }
+  .switch button.active { background: linear-gradient(135deg, var(--violet), #7c3aed); color: #fff; }
+  .reply {
+    margin-top: 16px; border-radius: 16px; padding: 18px 20px; font-size: 17px;
+    border: 1px solid var(--line); background: var(--card-2); min-height: 96px;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .reply .avatar {
+    width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto;
+    display: grid; place-items: center; font-size: 15px; font-weight: 800;
+  }
+  .reply.generic .avatar { background: #334155; color: #cbd5e1; }
+  .reply.tanglish { background: linear-gradient(135deg, #1c1b4b, #232a52); border-color: #4c4a9e66; }
+  .reply.tanglish .avatar { background: linear-gradient(135deg, var(--teal), var(--violet)); color: #06121a; }
+  .reply .text { padding-top: 4px; }
+  .reply .tag { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px;
+    transition: border-color .2s ease, transform .2s ease;
+  }
+  .card:hover { border-color: #4c4a9e88; transform: translateY(-2px); }
+  .card h3 { font-size: 18px; margin-bottom: 6px; }
+  .card p { color: var(--muted); font-size: 15px; }
+  .q { color: #cbd5e1; font-size: 15px; margin-bottom: 10px; }
+  .a { color: #e9d5ff; font-size: 15px; }
+  .num {
+    width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+    background: #2dd4bf1a; color: var(--teal); font-weight: 700; font-size: 14px; margin-bottom: 12px;
+  }
+
+  pre {
+    background: #0b1020; border: 1px solid var(--line); border-radius: 14px;
+    padding: 18px; overflow-x: auto; font-size: 14px; position: relative;
+  }
+  code { font-family: "Cascadia Code", Consolas, monospace; }
+  .copy {
+    position: absolute; top: 10px; right: 10px; font-size: 12px; padding: 6px 10px;
+    border-radius: 8px; border: 1px solid var(--line); background: #ffffff0d; color: var(--muted); cursor: pointer;
+  }
+  .copy:hover { color: var(--text); }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  @media (max-width: 700px) { nav .hide-sm { display: none; } .hero { padding-top: 44px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="logo">த</div> Tanglish Chat</div>
+    <nav>
+      <a class="hide-sm" href="#demo">Demo</a>
+      <a class="hide-sm" href="#examples">Examples</a>
+      <a class="hide-sm" href="#install">Install</a>
+      <a class="btn" href="https://github.com/shahidiamshahid94/tanglish-chat" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="pill">AI agent skill · MIT</span>
+      <h1>Talk Tamil.<br>Get replies in <span class="grad">Tanglish.</span></h1>
+      <p class="lead">An open-source skill that teaches AI agents to understand Tamil written in English letters — and answer in the same natural, casual style.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#install">Install the skill</a>
+        <a class="btn" href="https://github.com/shahidiamshahid94/tanglish-chat" target="_blank" rel="noopener">View source</a>
+      </div>
+    </section>
+
+    <section id="demo">
+      <div class="eyebrow">Live demo</div>
+      <h2>Same prompt. Very different reply.</h2>
+      <p class="section-lead">Toggle between a generic assistant and an agent using the Tanglish Chat skill.</p>
+
+      <div class="demo">
+        <div class="demo-top">
+          <div class="prompt">
+            <span>You</span>
+            <strong>bro enaku oru idea venum, simple ah irukanum</strong>
+          </div>
+          <div class="switch" role="group" aria-label="Reply style">
+            <button id="btn-generic" type="button">Generic AI</button>
+            <button id="btn-tanglish" class="active" type="button">Tanglish Chat</button>
+          </div>
+        </div>
+        <div class="reply tanglish" id="demo-reply" aria-live="polite">
+          <div class="avatar">த</div>
+          <div>
+            <div class="tag" id="demo-tag">With the skill</div>
+            <div class="text" id="demo-text">Seri bro. Simple idea: bill reminder app. Bills due date varumbodhu notification anupum.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="examples">
+      <div class="eyebrow">Examples</div>
+      <h2>Real-ish conversations</h2>
+      <p class="section-lead">What the skill changes in practice.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Unclear request</h3>
+          <p class="q">“enna panra nu puriyala”</p>
+          <p class="a">→ “Paravaala. Website venuma illa mobile app venuma?”</p>
+        </div>
+        <div class="card">
+          <h3>Technical Tanglish</h3>
+          <p class="q">“react la state update aagala bro”</p>
+          <p class="a">→ “Check pannu: <code>setState</code> call pannitiya? Object mutate panriya?”</p>
+        </div>
+        <div class="card">
+          <h3>Script switch</h3>
+          <p class="q">“tamil la sollu”</p>
+          <p class="a">→ “சரி, இனிமேல் தமிழ் எழுத்துலையே பதில் சொல்றேன்.”</p>
+        </div>
+        <div class="card">
+          <h3>English stays English</h3>
+          <p class="q">“Can you explain what a REST API is?”</p>
+          <p class="a">→ Plain English answer. No forced Tamil mixing.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="eyebrow">How it works</div>
+      <h2>Three simple rules</h2>
+      <div class="grid">
+        <div class="card"><div class="num">1</div><h3>Detect</h3><p>Spots Tamil words typed in Latin script, mixed with English.</p></div>
+        <div class="card"><div class="num">2</div><h3>Match</h3><p>Replies in the same style and tone — casual, short, friendly.</p></div>
+        <div class="card"><div class="num">3</div><h3>Clarify</h3><p>If the intent is unclear, asks one short question instead of guessing.</p></div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="eyebrow">Install</div>
+      <h2>One file. Any agent.</h2>
+      <p class="section-lead">The skill is a single <code>SKILL.md</code>. Drop it into your agent's skills folder.</p>
+      <pre><button class="copy" type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/shahidiamshahid94/tanglish-chat/main/SKILL.md -o ~/.agents/skills/tanglish-chat/SKILL.md">Copy</button><code>mkdir -p ~/.agents/skills/tanglish-chat
+curl -fsSL https://raw.githubusercontent.com/shahidiamshahid94/tanglish-chat/main/SKILL.md \
+  -o ~/.agents/skills/tanglish-chat/SKILL.md</code></pre>
+      <p class="section-lead" style="margin-top:16px">Windows PowerShell:</p>
+      <pre><button class="copy" type="button" data-copy="$dir = &quot;$HOME\.agents\skills\tanglish-chat&quot;; New-Item -ItemType Directory -Force $dir | Out-Null; Invoke-WebRequest &quot;https://raw.githubusercontent.com/shahidiamshahid94/tanglish-chat/main/SKILL.md&quot; -OutFile &quot;$dir\SKILL.md&quot;">Copy</button><code>$dir = "$HOME\.agents\skills\tanglish-chat"
+New-Item -ItemType Directory -Force $dir | Out-Null
+Invoke-WebRequest "https://raw.githubusercontent.com/shahidiamshahid94/tanglish-chat/main/SKILL.md" -OutFile "$dir\SKILL.md"</code></pre>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>MIT licensed · built for Tamil speakers</span>
+      <a href="https://github.com/shahidiamshahid94/tanglish-chat" target="_blank" rel="noopener">github.com/shahidiamshahid94/tanglish-chat</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+  const replies = {
+    generic: {
+      tag: "Without the skill",
+      text: "I'd be happy to help you brainstorm some ideas! Here are a few options to consider: 1) A productivity app, 2) A note-taking tool, 3) A simple habit tracker..."
+    },
+    tanglish: {
+      tag: "With the skill",
+      text: "Seri bro. Simple idea: bill reminder app. Bills due date varumbodhu notification anupum."
+    }
+  };
+
+  const replyBox = document.getElementById("demo-reply");
+  const tagEl = document.getElementById("demo-tag");
+  const textEl = document.getElementById("demo-text");
+  const btnGeneric = document.getElementById("btn-generic");
+  const btnTanglish = document.getElementById("btn-tanglish");
+
+  function show(mode) {
+    const data = replies[mode];
+    replyBox.classList.toggle("tanglish", mode === "tanglish");
+    replyBox.classList.toggle("generic", mode === "generic");
+    tagEl.textContent = data.tag;
+    textEl.textContent = data.text;
+    btnGeneric.classList.toggle("active", mode === "generic");
+    btnTanglish.classList.toggle("active", mode === "tanglish");
+  }
+
+  btnGeneric.addEventListener("click", () => show("generic"));
+  btnTanglish.addEventListener("click", () => show("tanglish"));
+
+  document.querySelectorAll(".copy").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const value = btn.getAttribute("data-copy");
+      try {
+        await navigator.clipboard.writeText(value);
+        btn.textContent = "Copied!";
+      } catch {
+        btn.textContent = "Copy failed";
+      }
+      setTimeout(() => { btn.textContent = "Copy"; }, 1500);
+    });
+  });
+</script>
+</body>
+</html>
