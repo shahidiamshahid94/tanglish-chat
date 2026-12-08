@@ -1,5 +1,7 @@
 # tanglish-chat
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Simple skill for AI agents: understand and reply in **Tanglish** (Tamil slang typed in English letters).
 
 ## What it does
