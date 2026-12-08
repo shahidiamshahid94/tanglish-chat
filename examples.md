@@ -36,7 +36,7 @@ Real-style Tanglish conversations that show the expected behaviour.
 
 **User:** `react la state update aagala bro`
 
-**Agent:** `Check pannu: 1) `setState` call pannitiya? 2) Same object-a mutate panriya? 3) `useEffect` dependency array correct ah?`
+**Agent:** Check pannu: 1) `setState` call pannitiya? 2) Same object-a mutate panriya? 3) `useEffect` dependency array correct ah?
 
 ## 7. Polite correction
 
