@@ -13,6 +13,11 @@ Simple skill for AI agents: understand and reply in **Tanglish** (Tamil slang ty
 
 ## Files
 - `SKILL.md` — skill instructions
+- `LICENSE` — MIT license
 
 ## Use
 Add this skill to your agent skills folder (example: `.agents/skills/tanglish-chat/`).
+
+## License
+
+[MIT](LICENSE) © shahidiamshahid94
